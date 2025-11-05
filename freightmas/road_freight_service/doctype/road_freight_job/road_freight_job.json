@@ -1,0 +1,579 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-06-29 21:09:47.759811",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "company",
+  "naming_series",
+  "direction",
+  "column_break_zwel",
+  "created_by",
+  "shipment_type",
+  "column_break_sseg",
+  "date_created",
+  "amended_from",
+  "client_and_party_information_section",
+  "customer",
+  "customer_reference",
+  "column_break_csei",
+  "consignee",
+  "column_break_qfvc",
+  "consignee_reference",
+  "routing_information_section",
+  "port_of_loading",
+  "loading_country",
+  "loading_address",
+  "column_break_tsnw",
+  "port_of_discharge",
+  "offloading_country",
+  "offloading_address",
+  "column_break_swsf",
+  "empty_drop_off_at",
+  "drop_off_country",
+  "instructions",
+  "cargo_and_tracking_section",
+  "cargo_details_section",
+  "cargo_description",
+  "load_by_date",
+  "column_break_kcdu",
+  "no_of_trucks_required",
+  "offload_by_date",
+  "column_break_jpxt",
+  "trucks_confirmed",
+  "return_empty_by_date",
+  "terms_section",
+  "load_requirements",
+  "client_rate",
+  "column_break_mzpq",
+  "terms_and_conditions",
+  "transporter_rate",
+  "column_break_qoxl",
+  "payment_terms",
+  "charge_per",
+  "loading_and_tracking_section",
+  "truck_loading_details",
+  "section_break_scpw",
+  "status",
+  "column_break_yobo",
+  "completed_on",
+  "column_break_iinb",
+  "charges_tab",
+  "currency",
+  "column_break_xsgy",
+  "conversion_rate",
+  "column_break_oeck",
+  "base_currency",
+  "section_break_abvp",
+  "road_freight_charges",
+  "copy_charges_from_truck_loading",
+  "section_break_scbx",
+  "total_estimated_revenue",
+  "total_estimated_revenue_base",
+  "column_break_xwas",
+  "total_estimated_cost",
+  "total_estimated_cost_base",
+  "column_break_ddsp",
+  "total_estimated_profit",
+  "total_estimated_profit_base",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Road Freight Job",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "RFJB-.#####.-.YY.",
+   "print_hide": 1,
+   "report_hide": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Import\nExport\nDomestic\nProject",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "column_break_zwel",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "user",
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_sseg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_created",
+   "fieldtype": "Date",
+   "label": "Date Created"
+  },
+  {
+   "fieldname": "shipment_type",
+   "fieldtype": "Select",
+   "label": "Shipment Type",
+   "options": "Containerised\nBulk\nLoose",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "client_and_party_information_section",
+   "fieldtype": "Section Break",
+   "label": "Client & Party Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_csei",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consignee",
+   "fieldtype": "Link",
+   "label": "Consignee",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qfvc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_reference",
+   "fieldtype": "Data",
+   "label": "Customer Reference",
+   "reqd": 1
+  },
+  {
+   "fieldname": "consignee_reference",
+   "fieldtype": "Data",
+   "label": "Consignee Reference"
+  },
+  {
+   "fieldname": "routing_information_section",
+   "fieldtype": "Section Break",
+   "label": "Routing Information"
+  },
+  {
+   "fieldname": "port_of_loading",
+   "fieldtype": "Link",
+   "label": "Port of Loading",
+   "options": "Port",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tsnw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "port_of_discharge",
+   "fieldtype": "Link",
+   "label": "Port of Offloading",
+   "options": "Port",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_swsf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "empty_drop_off_at",
+   "fieldtype": "Link",
+   "label": "Empty Drop Off",
+   "options": "Port",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "port_of_loading.country",
+   "fieldname": "loading_country",
+   "fieldtype": "Read Only",
+   "label": "Loading Country"
+  },
+  {
+   "fetch_from": "port_of_discharge.country",
+   "fieldname": "offloading_country",
+   "fieldtype": "Read Only",
+   "label": "Offloading Country"
+  },
+  {
+   "fetch_from": "empty_drop_off_at.country",
+   "fieldname": "drop_off_country",
+   "fieldtype": "Read Only",
+   "label": "Drop Off Country"
+  },
+  {
+   "fieldname": "loading_address",
+   "fieldtype": "Small Text",
+   "label": "Loading Address"
+  },
+  {
+   "fieldname": "offloading_address",
+   "fieldtype": "Small Text",
+   "label": "Offloading Address"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "label": "Instructions"
+  },
+  {
+   "fieldname": "cargo_and_tracking_section",
+   "fieldtype": "Tab Break",
+   "label": "Cargo & Tracking"
+  },
+  {
+   "fieldname": "cargo_description",
+   "fieldtype": "Data",
+   "label": "Cargo Description"
+  },
+  {
+   "fieldname": "column_break_kcdu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_of_trucks_required",
+   "fieldtype": "Int",
+   "label": "No of Trucks Required"
+  },
+  {
+   "fieldname": "column_break_jpxt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trucks_confirmed",
+   "fieldtype": "Int",
+   "label": "Trucks Confirmed"
+  },
+  {
+   "fieldname": "load_by_date",
+   "fieldtype": "Date",
+   "label": "Load By Date"
+  },
+  {
+   "fieldname": "offload_by_date",
+   "fieldtype": "Date",
+   "label": "Offload By Date"
+  },
+  {
+   "fieldname": "return_empty_by_date",
+   "fieldtype": "Date",
+   "label": "Return Empty By Date"
+  },
+  {
+   "fieldname": "truck_loading_details",
+   "fieldtype": "Table",
+   "label": "Truck Loading Details",
+   "options": "Truck Loading Details"
+  },
+  {
+   "fieldname": "charges_tab",
+   "fieldtype": "Tab Break",
+   "label": "Charges"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_xsgy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1.0",
+   "fieldname": "conversion_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "precision": "4"
+  },
+  {
+   "fieldname": "column_break_oeck",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "base_currency",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Base Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_scbx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_revenue",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Revenue",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_revenue_base",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Revenue",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xwas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Cost",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_cost_base",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ddsp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_profit",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Profit",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_profit_base",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Profit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_abvp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "road_freight_charges",
+   "fieldtype": "Table",
+   "options": "Road Freight Charges"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  },
+  {
+   "fieldname": "load_requirements",
+   "fieldtype": "Data",
+   "label": "Load Requirements"
+  },
+  {
+   "fieldname": "column_break_mzpq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "terms_and_conditions",
+   "fieldtype": "Link",
+   "label": "Terms & Conditions",
+   "options": "Terms and Conditions"
+  },
+  {
+   "fieldname": "column_break_qoxl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Link",
+   "label": "Payment Terms",
+   "options": "Payment Term"
+  },
+  {
+   "fieldname": "cargo_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cargo Details"
+  },
+  {
+   "fieldname": "loading_and_tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Loading & Tracking"
+  },
+  {
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "copy_charges_from_truck_loading",
+   "fieldtype": "Button",
+   "label": "Copy Charges from Truck Loading"
+  },
+  {
+   "fieldname": "client_rate",
+   "fieldtype": "Float",
+   "label": "Client Rate",
+   "non_negative": 1,
+   "options": "currency",
+   "precision": "2"
+  },
+  {
+   "fieldname": "transporter_rate",
+   "fieldtype": "Float",
+   "label": "Transporter Rate",
+   "non_negative": 1,
+   "options": "currency",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_scpw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIn Progress\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_yobo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "column_break_iinb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.client_rate || doc.transport_rate",
+   "fieldname": "charge_per",
+   "fieldtype": "Link",
+   "label": "Charge Per",
+   "options": "UOM"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Sales Invoice",
+   "link_fieldname": "road_freight_job_reference",
+   "table_fieldname": "Sales Invoice"
+  },
+  {
+   "link_doctype": "Purchase Invoice",
+   "link_fieldname": "road_freight_job_reference",
+   "table_fieldname": "Purchase Invoice"
+  }
+ ],
+ "modified": "2025-07-24 09:03:18.308275",
+ "modified_by": "Administrator",
+ "module": "Road Freight Service",
+ "name": "Road Freight Job",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "FreightMas User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "FreightMas Manager",
+   "select": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

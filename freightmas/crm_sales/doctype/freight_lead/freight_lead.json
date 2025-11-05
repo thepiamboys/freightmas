@@ -1,0 +1,379 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-01-20 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "naming_series",
+  "company",
+  "lead_name",
+  "column_break_1",
+  "status",
+  "source",
+  "lead_type",
+  "column_break_2",
+  "date_created",
+  "created_by",
+  "is_converted",
+  "customer_reference",
+  "contact_information_section",
+  "contact_person",
+  "email",
+  "mobile_no",
+  "column_break_3",
+  "phone",
+  "company_name",
+  "address",
+  "column_break_4",
+  "city",
+  "state",
+  "country",
+  "postal_code",
+  "business_information_section",
+  "business_type",
+  "industry",
+  "column_break_5",
+  "annual_revenue",
+  "no_of_employees",
+  "column_break_6",
+  "tax_id",
+  "npwp",
+  "siup_number",
+  "freight_requirements_section",
+  "service_interested",
+  "primary_service",
+  "column_break_7",
+  "frequency",
+  "estimated_volume",
+  "column_break_8",
+  "origin_country",
+  "destination_country",
+  "notes_section",
+  "notes",
+  "remarks",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "LEAD-.#####.-.YY.",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lead_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Lead Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Status",
+   "options": "New\nContacted\nQualified\nConverted\nLost",
+   "default": "New"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Website\nReferral\nSocial Media\nTrade Show\nCold Call\nEmail Campaign\nOther"
+  },
+  {
+   "fieldname": "lead_type",
+   "fieldtype": "Select",
+   "label": "Lead Type",
+   "options": "Import\nExport\nBoth Import & Export"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_created",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date Created",
+   "set_only_once": 1
+  },
+  {
+   "default": "user",
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User",
+   "set_only_once": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_converted",
+   "fieldtype": "Check",
+   "label": "Is Converted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_reference",
+   "fieldtype": "Link",
+   "label": "Customer Reference",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact_information_section",
+   "fieldtype": "Section Break",
+   "label": "Contact Information"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile No"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State/Province"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "default": "Indonesia"
+  },
+  {
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldname": "business_information_section",
+   "fieldtype": "Section Break",
+   "label": "Business Information"
+  },
+  {
+   "fieldname": "business_type",
+   "fieldtype": "Select",
+   "label": "Business Type",
+   "options": "Manufacturing\nTrading\nDistributor\nRetailer\nOther"
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "label": "Industry"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "annual_revenue",
+   "fieldtype": "Currency",
+   "label": "Annual Revenue"
+  },
+  {
+   "fieldname": "no_of_employees",
+   "fieldtype": "Int",
+   "label": "No of Employees"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "fieldname": "npwp",
+   "fieldtype": "Data",
+   "label": "NPWP",
+   "description": "Nomor Pokok Wajib Pajak"
+  },
+  {
+   "fieldname": "siup_number",
+   "fieldtype": "Data",
+   "label": "SIUP Number",
+   "description": "Surat Izin Usaha Perdagangan"
+  },
+  {
+   "fieldname": "freight_requirements_section",
+   "fieldtype": "Section Break",
+   "label": "Freight Requirements"
+  },
+  {
+   "fieldname": "service_interested",
+   "fieldtype": "Multi Select",
+   "label": "Service Interested",
+   "options": "Clearing\nForwarding\nRoad Freight\nTrucking\nWarehousing"
+  },
+  {
+   "fieldname": "primary_service",
+   "fieldtype": "Select",
+   "label": "Primary Service",
+   "options": "Clearing\nForwarding\nRoad Freight\nTrucking\nWarehousing"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Shipping Frequency",
+   "options": "Daily\nWeekly\nMonthly\nQuarterly\nOccasional"
+  },
+  {
+   "fieldname": "estimated_volume",
+   "fieldtype": "Data",
+   "label": "Estimated Volume",
+   "description": "e.g., 10 containers/month, 50 tons/month"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "origin_country",
+   "fieldtype": "Link",
+   "label": "Origin Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "destination_country",
+   "fieldtype": "Link",
+   "label": "Destination Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Freight Opportunity",
+   "link_fieldname": "lead_reference",
+   "table_fieldname": "Opportunities"
+  },
+  {
+   "link_doctype": "Quotation",
+   "link_fieldname": "lead_reference",
+   "table_fieldname": "Quotations"
+  }
+ ],
+ "module": "CRM Sales",
+ "name": "Freight Lead",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "FreightMas User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
+

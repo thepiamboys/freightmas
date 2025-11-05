@@ -1,0 +1,352 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-30 08:36:12.027543",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cargo_details_section",
+  "cargo_type",
+  "copied_to_charge",
+  "column_break_deti",
+  "container_number",
+  "cargo_item_description",
+  "column_break_tjuj",
+  "container_type",
+  "cargo_quantity",
+  "column_break_zrgo",
+  "cargo_uom",
+  "section_break_zyfw",
+  "selling_rate",
+  "column_break_qyrv",
+  "buying_rate",
+  "column_break_qxiw",
+  "service_charge",
+  "column_break_aiwr",
+  "loading_charge_per",
+  "truck_details_section",
+  "transporter",
+  "driver_name",
+  "column_break_aczq",
+  "truck_type",
+  "driver_passport_no",
+  "column_break_loqm",
+  "horse",
+  "driver_cell_no",
+  "column_break_vkik",
+  "trailer",
+  "driver_other",
+  "cargo_tracking_section",
+  "is_loaded",
+  "date_loaded",
+  "column_break_xfvi",
+  "is_offloaded",
+  "date_offloaded",
+  "column_break_ulbo",
+  "is_returned",
+  "date_returned",
+  "column_break_sale",
+  "is_pod_received",
+  "attach_pod",
+  "section_break_zbdf",
+  "tracking_comment",
+  "column_break_khnl",
+  "load_status",
+  "completed_on"
+ ],
+ "fields": [
+  {
+   "columns": 4,
+   "fieldname": "transporter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Transporter",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Driver Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver_other",
+   "fieldtype": "Data",
+   "label": "Other"
+  },
+  {
+   "fieldname": "column_break_aczq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "horse",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Horse Reg No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver_passport_no",
+   "fieldtype": "Data",
+   "label": "Driver Passport No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_loqm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trailer",
+   "fieldtype": "Data",
+   "label": "Trailer Reg No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver_cell_no",
+   "fieldtype": "Data",
+   "label": "Cellphone No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "truck_details_section",
+   "fieldtype": "Section Break",
+   "label": "Truck Details"
+  },
+  {
+   "fieldname": "cargo_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cargo Details"
+  },
+  {
+   "fieldname": "cargo_type",
+   "fieldtype": "Select",
+   "label": "Cargo Type",
+   "options": "Containerised\nGeneral Cargo"
+  },
+  {
+   "depends_on": "eval:doc.cargo_type != \"Containerised\"",
+   "fieldname": "cargo_item_description",
+   "fieldtype": "Data",
+   "label": "Cargo Item Description"
+  },
+  {
+   "fieldname": "column_break_deti",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "depends_on": "eval:doc.cargo_type==\"Containerised\"",
+   "fieldname": "container_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Container No",
+   "mandatory_depends_on": "eval:doc.cargo_type==\"Containerised\""
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.cargo_type != \"Containerised\"",
+   "fieldname": "cargo_quantity",
+   "fieldtype": "Int",
+   "label": "Cargo Quantity"
+  },
+  {
+   "fieldname": "column_break_tjuj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.cargo_type==\"Containerised\"",
+   "fieldname": "container_type",
+   "fieldtype": "Link",
+   "label": "Container Type",
+   "mandatory_depends_on": "eval:doc.cargo_type==\"Containerised\"",
+   "options": "Container Type",
+   "remember_last_selected_value": 1
+  },
+  {
+   "default": "Nos",
+   "fieldname": "cargo_uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "cargo_tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_loaded",
+   "fieldtype": "Check",
+   "label": "Is Loaded"
+  },
+  {
+   "depends_on": "eval:doc.is_loaded",
+   "fieldname": "date_loaded",
+   "fieldtype": "Date",
+   "label": "Date Loaded"
+  },
+  {
+   "fieldname": "column_break_xfvi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_offloaded",
+   "fieldtype": "Check",
+   "label": "Is Offloaded"
+  },
+  {
+   "depends_on": "eval:doc.is_offloaded",
+   "fieldname": "date_offloaded",
+   "fieldtype": "Date",
+   "label": "Date Offloaded"
+  },
+  {
+   "fieldname": "column_break_ulbo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_returned",
+   "fieldtype": "Check",
+   "label": "Is Container Returned"
+  },
+  {
+   "depends_on": "eval:doc.is_returned",
+   "fieldname": "date_returned",
+   "fieldtype": "Date",
+   "label": "Date Container Returned"
+  },
+  {
+   "fieldname": "section_break_zbdf",
+   "fieldtype": "Section Break",
+   "label": "Tracking Update"
+  },
+  {
+   "fieldname": "tracking_comment",
+   "fieldtype": "Small Text",
+   "label": "Tracking Comment"
+  },
+  {
+   "fieldname": "column_break_khnl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "load_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Yet to Load\nLoaded\nIn Transit\nOffloading\nOffloaded\nEmpty Return\nCompleted"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "column_break_zrgo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vkik",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_sale",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_zyfw",
+   "fieldtype": "Section Break",
+   "label": "Rates"
+  },
+  {
+   "fieldname": "selling_rate",
+   "fieldtype": "Float",
+   "label": "Client Rate",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qyrv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "buying_rate",
+   "fieldtype": "Float",
+   "label": "Transporter Rate",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qxiw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_aiwr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_pod_received",
+   "fieldtype": "Check",
+   "label": "Is POD Received"
+  },
+  {
+   "depends_on": "eval:doc.is_pod_received",
+   "fieldname": "attach_pod",
+   "fieldtype": "Attach",
+   "label": "Attach POD"
+  },
+  {
+   "fieldname": "truck_type",
+   "fieldtype": "Select",
+   "label": "Truck Type",
+   "options": "Semi Flatdeck\nSemi Dropside\nSemi Tautliner\nLink Flatdeck\nLink Dropside\nLink Tautliner\nLowbed\nReefer\nTanker\nTipper\nOther"
+  },
+  {
+   "fieldname": "service_charge",
+   "fieldtype": "Link",
+   "label": "Service Charge",
+   "options": "Item",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "copied_to_charge",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Copied to Charge"
+  },
+  {
+   "fieldname": "loading_charge_per",
+   "fieldtype": "Link",
+   "label": "Charge Per",
+   "mandatory_depends_on": "eval:doc.selling_rate || doc.buying_rate\n",
+   "options": "UOM"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-08-13 18:15:53.578637",
+ "modified_by": "Administrator",
+ "module": "Road Freight Service",
+ "name": "Truck Loading Details",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

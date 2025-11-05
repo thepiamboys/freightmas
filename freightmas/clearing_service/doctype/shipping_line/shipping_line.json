@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:sl_name",
+ "creation": "2025-05-28 08:59:21.416059",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sl_full_name",
+  "sl_name",
+  "shipping_line_address",
+  "column_break_qsqp",
+  "is_active",
+  "supplier_account",
+  "free_days_import",
+  "free_days_export"
+ ],
+ "fields": [
+  {
+   "fieldname": "sl_name",
+   "fieldtype": "Data",
+   "label": "SL Short Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "supplier_account",
+   "fieldtype": "Link",
+   "label": "Supplier Account",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "supplier_account.supplier_primary_address",
+   "fieldname": "shipping_line_address",
+   "fieldtype": "Read Only",
+   "label": "Shipping Line Address"
+  },
+  {
+   "fieldname": "column_break_qsqp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "columns": 2,
+   "fieldname": "free_days_import",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Free Days Import"
+  },
+  {
+   "columns": 2,
+   "fieldname": "free_days_export",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Free Days Export"
+  },
+  {
+   "columns": 6,
+   "fieldname": "sl_full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "SL Full Name",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-07-24 08:55:51.612624",
+ "modified_by": "Administrator",
+ "module": "Clearing Service",
+ "name": "Shipping Line",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "FreightMas User",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "FreightMas Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

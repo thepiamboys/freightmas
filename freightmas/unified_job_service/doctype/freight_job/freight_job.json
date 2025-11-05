@@ -1,0 +1,1001 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-01-20 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "company",
+  "naming_series",
+  "direction",
+  "shipment_mode",
+  "shipment_type",
+  "column_break_1",
+  "created_by",
+  "date_created",
+  "consolidation_section",
+  "is_consolidation",
+  "consolidation_job",
+  "column_break_consolidation",
+  "consolidation_master_bl",
+  "consolidation_notes",
+  "service_types_section",
+  "freight_service",
+  "custom_clearing_service",
+  "trucking_service",
+  "column_break_2",
+  "multi_service_note",
+  "client_and_party_section",
+  "customer",
+  "customer_reference",
+  "column_break_3",
+  "consignee",
+  "consignee_reference",
+  "column_break_4",
+  "shipper",
+  "notify_party",
+  "routing_information_section",
+  "origin_port",
+  "origin_country",
+  "column_break_5",
+  "destination_port",
+  "destination_country",
+  "column_break_6",
+  "vessel_flight_no",
+  "vessel_flight_date",
+  "column_break_7",
+  "loading_address",
+  "offloading_address",
+  "shipment_dates_section",
+  "booking_date",
+  "cargo_ready_date",
+  "column_break_8",
+  "etd",
+  "atd",
+  "column_break_9",
+  "eta",
+  "ata",
+  "delivery_date",
+  "document_details_section",
+  "bl_awb_number",
+  "bl_awb_type",
+  "column_break_10",
+  "is_bl_awb_received",
+  "bl_awb_received_date",
+  "column_break_11",
+  "is_bl_awb_confirmed",
+  "bl_awb_confirmed_date",
+  "custom_clearing_info_section",
+  "pib_section",
+  "pib_nomor_aju",
+  "pib_nomor_respon",
+  "column_break_pib",
+  "pib_tanggal",
+  "peb_section",
+  "peb_nomor_aju",
+  "peb_nomor_respon",
+  "column_break_peb",
+  "peb_tanggal",
+  "manifest_section",
+  "manifest_nomor_aju",
+  "manifest_nomor_respon",
+  "column_break_manifest",
+  "manifest_tanggal",
+  "cargo_information_section",
+  "cargo_description",
+  "column_break_12",
+  "is_hazardous",
+  "cargo_count",
+  "cargo_package_details",
+  "charges_tab",
+  "currency_section",
+  "currency",
+  "column_break_13",
+  "conversion_rate",
+  "base_currency",
+  "job_charges_section",
+  "job_charges",
+  "section_break_totals",
+  "total_estimated_revenue",
+  "total_estimated_revenue_base",
+  "column_break_14",
+  "total_estimated_cost",
+  "total_estimated_cost_base",
+  "column_break_15",
+  "total_estimated_profit",
+  "total_estimated_profit_base",
+  "service_breakdown_section",
+  "freight_revenue",
+  "freight_revenue_base",
+  "column_break_freight",
+  "freight_cost",
+  "freight_cost_base",
+  "column_break_freight_profit",
+  "freight_profit",
+  "freight_profit_base",
+  "custom_clearing_revenue",
+  "custom_clearing_revenue_base",
+  "column_break_custom",
+  "custom_clearing_cost",
+  "custom_clearing_cost_base",
+  "column_break_custom_profit",
+  "custom_clearing_profit",
+  "custom_clearing_profit_base",
+  "trucking_revenue",
+  "trucking_revenue_base",
+  "column_break_trucking",
+  "trucking_cost",
+  "trucking_cost_base",
+  "column_break_trucking_profit",
+  "trucking_profit",
+  "trucking_profit_base",
+  "tracking_tab",
+  "current_status",
+  "column_break_16",
+  "last_updated_by",
+  "last_updated_on",
+  "status_section",
+  "status",
+  "column_break_17",
+  "completed_on",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FJOB-.#####.-.YY.",
+   "reqd": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Direction",
+   "options": "Import\nExport\nDomestic\nProject",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "shipment_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Shipment Mode",
+   "options": "Sea\nAir\nRoad\nRail",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "shipment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Shipment Type",
+   "options": "FCL\nLCL\nBulk\nBreakbulk\nGeneral Cargo\nExpress\nAir Freight\nRoad Freight\nRail Freight",
+   "description": "FCL=Full Container Load, LCL=Less than Container Load",
+   "depends_on": "eval:doc.shipment_mode",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "user",
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User",
+   "set_only_once": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_created",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date Created",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "consolidation_section",
+   "fieldtype": "Section Break",
+   "label": "Consolidation",
+   "description": "For LCL shipments - consolidation of multiple shipments",
+   "depends_on": "eval:doc.shipment_type==\"LCL\"",
+   "collapsible": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_consolidation",
+   "fieldtype": "Check",
+   "label": "Is Consolidation Job",
+   "description": "Check if this is a master consolidation job (combining multiple shipments)",
+   "depends_on": "eval:doc.shipment_type==\"LCL\""
+  },
+  {
+   "fieldname": "consolidation_job",
+   "fieldtype": "Link",
+   "label": "Consolidation Job",
+   "options": "Freight Job",
+   "description": "Master consolidation job this shipment belongs to",
+   "depends_on": "eval:doc.shipment_type==\"LCL\" && doc.is_consolidation==0",
+   "fetch_from": "consolidation_job.customer"
+  },
+  {
+   "fieldname": "column_break_consolidation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consolidation_master_bl",
+   "fieldtype": "Data",
+   "label": "Master BL Number",
+   "description": "Master Bill of Lading number for consolidation",
+   "depends_on": "eval:doc.shipment_type==\"LCL\" && doc.is_consolidation==1"
+  },
+  {
+   "fieldname": "consolidation_notes",
+   "fieldtype": "Small Text",
+   "label": "Consolidation Notes",
+   "description": "Additional notes about consolidation",
+   "depends_on": "eval:doc.shipment_type==\"LCL\""
+  },
+  {
+   "fieldname": "service_types_section",
+   "fieldtype": "Section Break",
+   "label": "Service Types",
+   "description": "Select one or more services for this job"
+  },
+  {
+   "default": "0",
+   "fieldname": "freight_service",
+   "fieldtype": "Check",
+   "label": "Freight Service"
+  },
+  {
+   "default": "0",
+   "fieldname": "custom_clearing_service",
+   "fieldtype": "Check",
+   "label": "Custom Clearing Service"
+  },
+  {
+   "default": "0",
+   "fieldname": "trucking_service",
+   "fieldtype": "Check",
+   "label": "Trucking Service"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "multi_service_note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "read_only": 1,
+   "description": "This job can handle multiple services: Freight, Custom Clearing, and Trucking"
+  },
+  {
+   "fieldname": "client_and_party_section",
+   "fieldtype": "Section Break",
+   "label": "Client & Party Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_reference",
+   "fieldtype": "Data",
+   "label": "Customer Reference"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consignee",
+   "fieldtype": "Link",
+   "label": "Consignee",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "consignee_reference",
+   "fieldtype": "Data",
+   "label": "Consignee Reference"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shipper",
+   "fieldtype": "Link",
+   "label": "Shipper",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "notify_party",
+   "fieldtype": "Link",
+   "label": "Notify Party",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "routing_information_section",
+   "fieldtype": "Section Break",
+   "label": "Routing Information"
+  },
+  {
+   "fieldname": "origin_port",
+   "fieldtype": "Link",
+   "label": "Origin Port/Airport",
+   "options": "Port"
+  },
+  {
+   "fieldname": "origin_country",
+   "fieldtype": "Link",
+   "label": "Origin Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_port",
+   "fieldtype": "Link",
+   "label": "Destination Port/Airport",
+   "options": "Port"
+  },
+  {
+   "fieldname": "destination_country",
+   "fieldtype": "Link",
+   "label": "Destination Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vessel_flight_no",
+   "fieldtype": "Data",
+   "label": "Vessel/Flight No",
+   "description": "Vessel number for Sea, Flight number for Air, Truck number for Road"
+  },
+  {
+   "fieldname": "vessel_flight_date",
+   "fieldtype": "Date",
+   "label": "Vessel/Flight Date"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loading_address",
+   "fieldtype": "Small Text",
+   "label": "Loading Address"
+  },
+  {
+   "fieldname": "offloading_address",
+   "fieldtype": "Small Text",
+   "label": "Offloading Address"
+  },
+  {
+   "fieldname": "shipment_dates_section",
+   "fieldtype": "Section Break",
+   "label": "Shipment Dates"
+  },
+  {
+   "fieldname": "booking_date",
+   "fieldtype": "Date",
+   "label": "Booking Date"
+  },
+  {
+   "fieldname": "cargo_ready_date",
+   "fieldtype": "Date",
+   "label": "Cargo Ready Date"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "etd",
+   "fieldtype": "Date",
+   "label": "ETD (Estimated Time of Departure)"
+  },
+  {
+   "fieldname": "atd",
+   "fieldtype": "Date",
+   "label": "ATD (Actual Time of Departure)"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eta",
+   "fieldtype": "Date",
+   "label": "ETA (Estimated Time of Arrival)"
+  },
+  {
+   "fieldname": "ata",
+   "fieldtype": "Date",
+   "label": "ATA (Actual Time of Arrival)"
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Delivery Date"
+  },
+  {
+   "fieldname": "document_details_section",
+   "fieldtype": "Section Break",
+   "label": "Document Details (BL/AWB)"
+  },
+  {
+   "fieldname": "bl_awb_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "BL/AWB Number",
+   "description": "Bill of Lading for Sea, Air Waybill for Air"
+  },
+  {
+   "fieldname": "bl_awb_type",
+   "fieldtype": "Select",
+   "label": "BL/AWB Type",
+   "options": "\nOBL\nTelex Release\nSeawaybill\nAir Waybill"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_bl_awb_received",
+   "fieldtype": "Check",
+   "label": "Is BL/AWB Received"
+  },
+  {
+   "fieldname": "bl_awb_received_date",
+   "fieldtype": "Date",
+   "label": "BL/AWB Received Date"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_bl_awb_confirmed",
+   "fieldtype": "Check",
+   "label": "Is BL/AWB Confirmed"
+  },
+  {
+   "fieldname": "bl_awb_confirmed_date",
+   "fieldtype": "Date",
+   "label": "BL/AWB Confirmed Date"
+  },
+  {
+   "fieldname": "custom_clearing_info_section",
+   "fieldtype": "Section Break",
+   "label": "Custom Clearing Information",
+   "depends_on": "eval:doc.custom_clearing_service==1"
+  },
+  {
+   "fieldname": "pib_section",
+   "fieldtype": "Section Break",
+   "label": "PIB Information",
+   "depends_on": "eval:doc.direction==\"Import\" && doc.custom_clearing_service==1"
+  },
+  {
+   "fieldname": "pib_nomor_aju",
+   "fieldtype": "Data",
+   "label": "Nomor Aju PIB"
+  },
+  {
+   "fieldname": "pib_nomor_respon",
+   "fieldtype": "Data",
+   "label": "Nomor Respon PIB"
+  },
+  {
+   "fieldname": "column_break_pib",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pib_tanggal",
+   "fieldtype": "Date",
+   "label": "Tanggal PIB"
+  },
+  {
+   "fieldname": "peb_section",
+   "fieldtype": "Section Break",
+   "label": "PEB Information",
+   "depends_on": "eval:doc.direction==\"Export\" && doc.custom_clearing_service==1"
+  },
+  {
+   "fieldname": "peb_nomor_aju",
+   "fieldtype": "Data",
+   "label": "Nomor Aju PEB"
+  },
+  {
+   "fieldname": "peb_nomor_respon",
+   "fieldtype": "Data",
+   "label": "Nomor Respon PEB"
+  },
+  {
+   "fieldname": "column_break_peb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "peb_tanggal",
+   "fieldtype": "Date",
+   "label": "Tanggal PEB"
+  },
+  {
+   "fieldname": "manifest_section",
+   "fieldtype": "Section Break",
+   "label": "Manifest Information",
+   "depends_on": "eval:doc.custom_clearing_service==1"
+  },
+  {
+   "fieldname": "manifest_nomor_aju",
+   "fieldtype": "Data",
+   "label": "Nomor Aju Manifest"
+  },
+  {
+   "fieldname": "manifest_nomor_respon",
+   "fieldtype": "Data",
+   "label": "Nomor Respon Manifest"
+  },
+  {
+   "fieldname": "column_break_manifest",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manifest_tanggal",
+   "fieldtype": "Date",
+   "label": "Tanggal Manifest"
+  },
+  {
+   "fieldname": "cargo_information_section",
+   "fieldtype": "Section Break",
+   "label": "Cargo Information"
+  },
+  {
+   "fieldname": "cargo_description",
+   "fieldtype": "Small Text",
+   "label": "Cargo Description"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_hazardous",
+   "fieldtype": "Check",
+   "label": "Is Hazardous"
+  },
+  {
+   "fieldname": "cargo_count",
+   "fieldtype": "Data",
+   "label": "Cargo Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cargo_package_details",
+   "fieldtype": "Table",
+   "label": "Cargo Package Details",
+   "options": "Cargo Package Details",
+   "description": "Details of cargo packages, containers, or parcels"
+  },
+  {
+   "fieldname": "charges_tab",
+   "fieldtype": "Tab Break",
+   "label": "Charges"
+  },
+  {
+   "fieldname": "currency_section",
+   "fieldtype": "Section Break",
+   "label": "Currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1.0",
+   "fieldname": "conversion_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "precision": "4"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "base_currency",
+   "fieldtype": "Read Only",
+   "label": "Base Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "job_charges_section",
+   "fieldtype": "Section Break",
+   "label": "Job Charges"
+  },
+  {
+   "fieldname": "job_charges",
+   "fieldtype": "Table",
+   "label": "Charges",
+   "options": "Freight Job Charges"
+  },
+  {
+   "fieldname": "section_break_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_revenue",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Revenue",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldtype": "Currency",
+   "label": "Total Estimated Cost",
+   "options": "currency",
+   "read_only": 1,
+   "fieldname": "total_estimated_cost"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_estimated_profit",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Profit",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_estimated_revenue_base",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Revenue (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_estimated_cost_base",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Cost (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_estimated_profit_base",
+   "fieldtype": "Currency",
+   "label": "Total Estimated Profit (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_breakdown_section",
+   "fieldtype": "Section Break",
+   "label": "Service Breakdown",
+   "description": "Breakdown by Service Type (Freight, Custom Clearing, Trucking)",
+   "collapsible": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "freight_revenue",
+   "fieldtype": "Currency",
+   "label": "Freight Revenue",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "freight_revenue_base",
+   "fieldtype": "Currency",
+   "label": "Freight Revenue (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_freight",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "freight_cost",
+   "fieldtype": "Currency",
+   "label": "Freight Cost",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "freight_cost_base",
+   "fieldtype": "Currency",
+   "label": "Freight Cost (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_freight_profit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "freight_profit",
+   "fieldtype": "Currency",
+   "label": "Freight Profit",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "freight_profit_base",
+   "fieldtype": "Currency",
+   "label": "Freight Profit (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "custom_clearing_revenue",
+   "fieldtype": "Currency",
+   "label": "Custom Clearing Revenue",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "custom_clearing_revenue_base",
+   "fieldtype": "Currency",
+   "label": "Custom Clearing Revenue (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_custom",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "custom_clearing_cost",
+   "fieldtype": "Currency",
+   "label": "Custom Clearing Cost",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "custom_clearing_cost_base",
+   "fieldtype": "Currency",
+   "label": "Custom Clearing Cost (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_custom_profit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "custom_clearing_profit",
+   "fieldtype": "Currency",
+   "label": "Custom Clearing Profit",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "custom_clearing_profit_base",
+   "fieldtype": "Currency",
+   "label": "Custom Clearing Profit (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "trucking_revenue",
+   "fieldtype": "Currency",
+   "label": "Trucking Revenue",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trucking_revenue_base",
+   "fieldtype": "Currency",
+   "label": "Trucking Revenue (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_trucking",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "trucking_cost",
+   "fieldtype": "Currency",
+   "label": "Trucking Cost",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trucking_cost_base",
+   "fieldtype": "Currency",
+   "label": "Trucking Cost (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_trucking_profit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "trucking_profit",
+   "fieldtype": "Currency",
+   "label": "Trucking Profit",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trucking_profit_base",
+   "fieldtype": "Currency",
+   "label": "Trucking Profit (Base)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tracking_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "current_status",
+   "fieldtype": "Small Text",
+   "label": "Current Status"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_updated_by",
+   "fieldtype": "Read Only",
+   "label": "Last Updated By"
+  },
+  {
+   "fieldname": "last_updated_on",
+   "fieldtype": "Date",
+   "label": "Last Updated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nIn Progress\nDelivered\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Completed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Sales Invoice",
+   "link_fieldname": "freight_job_reference",
+   "table_fieldname": "Sales Invoices"
+  },
+  {
+   "link_doctype": "Purchase Invoice",
+   "link_fieldname": "freight_job_reference",
+   "table_fieldname": "Purchase Invoices"
+  },
+  {
+   "link_doctype": "Expense Claim",
+   "link_fieldname": "freight_job_reference",
+   "table_fieldname": "Expense Claims"
+  }
+ ],
+ "module": "FreightMas",
+ "allow_import": 1,
+ "name": "Freight Job",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "FreightMas User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
+

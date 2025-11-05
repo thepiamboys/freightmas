@@ -1,7 +1,18 @@
 # FreightMas AI Coding Instructions
 
 ## Application Overview
-FreightMas is a comprehensive Frappe application for freight and logistics management, built on ERPNext. It manages four core service domains: **Port Clearing**, **Trucking**, **Forwarding**, and **Road Freight** services. Each service operates as a semi-autonomous module with dedicated doctypes, reports, and workflows.
+FreightMas is a comprehensive Frappe application for freight and logistics management, built on ERPNext, specifically designed for **Indonesian Freight Forwarding** operations. It manages multiple service domains organized by **Direction** (Import/Export/Domestic/Project) and **Mode** (Sea/Air/Road/Rail), with support for **multi-service** jobs combining Freight, Custom Clearing, and Trucking services.
+
+### Module Structure
+The application is organized into the following modules:
+- **FreightMas** - Core module with shared resources
+- **Export Sea Service** - Export operations via sea freight
+- **Export Air Service** - Export operations via air freight
+- **Import Sea Service** - Import operations via sea freight
+- **Import Air Service** - Import operations via air freight
+- **Domestic Service** - Domestic freight operations
+- **Project Service** - Project-based freight operations
+- **CRM Sales** - Lead management, opportunity tracking, and sales follow-up
 
 ## Architecture Patterns
 
@@ -17,10 +28,40 @@ Each service follows a consistent structure:
 ```
 
 ### Core Business Objects
-- **Job Documents**: `ClearingJob`, `Trip`, `ForwardingJob`, `RoadFreightJob` - Central business transactions
-- **Charges**: Revenue/cost line items with customer/supplier mapping (`clearing_charges`, `trip_revenue_charges`, `trip_cost_charges`)
-- **Templates**: Standardized charge sets (`ClearingChargesTemplate`)
-- **Master Data**: Routes, trucks, shipping lines, container types
+
+#### Unified Job System
+- **Freight Job** (`unified_job_service`) - Main job document supporting:
+  - **Multi-Service**: Freight, Custom Clearing, Trucking (can be combined)
+  - **Multi-Mode**: Sea, Air, Road, Rail
+  - **Multi-Direction**: Import, Export, Domestic, Project
+  - **Shipment Types**: FCL, LCL, Bulk, Breakbulk, General Cargo, Express, etc.
+  - **Consolidation**: Support for LCL consolidation jobs
+  - **Service Breakdown**: Separate totals per service type for reporting
+
+#### Legacy Job Documents (for backward compatibility)
+- **ClearingJob** - Port clearing operations (now integrated into Freight Job)
+- **ForwardingJob** - Forwarding operations (now integrated into Freight Job)
+- **RoadFreightJob** - Road freight operations (now integrated into Freight Job)
+- **Trip** - Trucking service operations
+
+#### CRM Sales
+- **Freight Lead** - Lead management with Indonesian business fields (NPWP, SIUP)
+- **Freight Opportunity** - Opportunity tracking with service type and direction
+- **Sales Follow Up** - Follow-up tracking for opportunities
+
+#### Charges System
+- **Freight Job Charges** - Unified charges table with service type classification
+- **Legacy Charges**: `clearing_charges`, `trip_revenue_charges`, `trip_cost_charges` (for backward compatibility)
+- **Charge Templates**: Standardized charge sets for quick entry
+
+#### Indonesian-Specific Features
+- **Custom Clearing Fields**: PIB (Pemberitahuan Impor Barang), PEB (Pemberitahuan Ekspor Barang), Manifest
+- **Tax Fields**: NPWP (Nomor Pokok Wajib Pajak) on Customer, Supplier, Invoices
+- **Business Fields**: SIUP (Surat Izin Usaha Perdagangan), Business Type
+- **Expense Claim Billing**: Advance cash settlement with customer billing capability
+
+#### Master Data
+- Routes, Ports, Shipping Lines, Container Types, Trucks, Drivers
 
 ### Invoice Generation Pattern
 All services use a consistent invoice creation pattern:
@@ -60,16 +101,38 @@ def create_sales_invoice_with_rows(docname, row_names):
 
 ## Key Workflows
 
-### Clearing Job Lifecycle
-1. **Creation** → **Charges Entry** → **Invoice Generation** → **Completion**
-2. Supports both sales (customer) and purchase (supplier) invoice creation
-3. Auto-calculation of revenue/cost/profit in multiple currencies
+### Freight Job Lifecycle (Unified Job System)
+1. **Job Creation** → Select Direction, Mode, Shipment Type, Service Types
+2. **Service Selection** → Freight, Custom Clearing, Trucking (can select multiple)
+3. **Information Entry** → Customer, routing, cargo, documents
+4. **Charges Entry** → Add charges with service type classification
+5. **Service Breakdown** → Automatic calculation per service type
+6. **Invoice Generation** → Create Sales/Purchase invoices per service type
+7. **Tracking** → Update status and milestones
+8. **Completion** → Finalize job
 
-### Trip Management
-1. **Planning** → **Execution** → **Invoicing** → **Settlement**
-2. Fuel allocation with stock entries
-3. Expense management via journal entries
-4. Bulk invoice creation for efficiency
+### Consolidation Workflow (LCL)
+1. **Create Consolidation Master** → Mark as consolidation job, set Master BL
+2. **Add Consolidated Shipments** → Link individual shipments to master
+3. **Track All Shipments** → View consolidated shipments from master
+4. **Invoice Separately** → Each shipment can be invoiced independently
+
+### CRM Sales Workflow
+1. **Lead Creation** → Capture lead with Indonesian business info (NPWP, SIUP)
+2. **Lead Qualification** → Update status, add notes
+3. **Convert to Opportunity** → Create opportunity from lead
+4. **Opportunity Management** → Track service type, direction, estimated revenue
+5. **Sales Follow-up** → Record follow-up activities
+6. **Convert to Customer** → Convert qualified lead to customer
+7. **Create Quotation** → Link quotation to opportunity/lead
+
+### Expense Claim Billing
+1. **Expense Claim Creation** → Employee submits expense
+2. **Mark as Billable** → Check "Is Billable to Customer"
+3. **Select Customer** → Choose customer to bill
+4. **Link to Job** → Optional: Link to Freight Job
+5. **Create Sales Invoice** → Generate invoice from expense claim
+6. **Settlement Tracking** → Track settlement status (Pending/Settled/Billed)
 
 ### Charge Management
 - **Revenue Charges**: Customer billing (sales invoices)
@@ -89,6 +152,30 @@ Once charges are invoiced (`is_invoiced=1`), they cannot be modified or deleted.
 - Multi-currency support with conversion rates
 - Base currency calculations for company reporting
 - Automatic currency detection from company defaults
+- Service breakdown calculations in both transaction and base currency
+
+### Service Type Classification
+- Every charge must have a **Service Type**: Freight, Custom Clearing, or Trucking
+- Automatic calculation of totals per service type
+- Service breakdown visible in job document for easy reporting
+- Invoice creation can filter by service type
+
+### Indonesian Customs Integration
+- **PIB** (Pemberitahuan Impor Barang): Required for Import with Custom Clearing
+  - Fields: Nomor Aju, Nomor Respon, Tanggal
+- **PEB** (Pemberitahuan Ekspor Barang): Required for Export with Custom Clearing
+  - Fields: Nomor Aju, Nomor Respon, Tanggal
+- **Manifest**: Required for both Import and Export with Custom Clearing
+  - Fields: Nomor Aju, Nomor Respon, Tanggal
+
+### Module Assignment
+- Jobs are automatically assigned to modules based on Direction and Shipment Mode:
+  - Export + Sea → Export Sea Service
+  - Export + Air → Export Air Service
+  - Import + Sea → Import Sea Service
+  - Import + Air → Import Air Service
+  - Domestic → Domestic Service
+  - Project → Project Service
 
 ### Workflow Integration
 - Uses Frappe workflows for document state management
@@ -106,7 +193,13 @@ Once charges are invoiced (`is_invoiced=1`), they cannot be modified or deleted.
 ### Common Utilities
 - **Fuel calculations**: `utils/fuel_utils.py`
 - **Storage/DND calculations**: `utils/dnd_storage_days.py`
+- **Expense Claim Billing**: `utils/expense_claim_billing.py` - Create invoices from billable expenses
 - **Export functions**: Main `api.py` file
+
+### Client-Side Scripts
+- **Quotation**: `public/js/quotation.js` - Quotation cost calculation
+- **Expense Claim**: `public/js/expense_claim.js` - Expense claim billing UI
+- **Freight Job**: `unified_job_service/doctype/freight_job/freight_job.js` - Multi-service job management
 
 ### Template Locations
 - **PDF templates**: `templates/*.html`
